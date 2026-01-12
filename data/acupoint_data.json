@@ -1,0 +1,194 @@
+[
+  {
+    "meridian_name": "소주천 기본 운행",
+    "acupoints": [
+      {
+        "name": "단전",
+        "name_pinyin": "Dantian",
+        "location": "배꼽 아래 3치(약 4-5cm) 지점, 복부 깊숙이 위치",
+        "effects": "기의 근원지, 생명력 저장소, 전신 기의 중심",
+        "order_in_meridian": 1
+      },
+      {
+        "name": "회음",
+        "name_pinyin": "Huiyin",
+        "location": "회음부 중앙, 항문과 생식기 사이",
+        "effects": "임맥과 독맥의 연결점, 소주천의 시작점",
+        "order_in_meridian": 2
+      },
+      {
+        "name": "미려",
+        "name_pinyin": "Weilü",
+        "location": "꼬리뼈 끝부분",
+        "effects": "독맥의 시작점, 기가 뒤로 올라가는 관문",
+        "order_in_meridian": 3
+      },
+      {
+        "name": "명문",
+        "name_pinyin": "Mingmen",
+        "location": "허리 뒤쪽, 제2요추 하연",
+        "effects": "생명의 문, 신장 기의 근원",
+        "order_in_meridian": 4
+      },
+      {
+        "name": "대추",
+        "name_pinyin": "Dazhui",
+        "location": "목 뒤쪽, 제7경추 하연",
+        "effects": "양경의 교회점, 기가 머리로 올라가는 관문",
+        "order_in_meridian": 5
+      },
+      {
+        "name": "옥침",
+        "name_pinyin": "Yuzhen",
+        "location": "뒤통수, 외후두융기 상연",
+        "effects": "뇌로 가는 기의 통로",
+        "order_in_meridian": 6
+      },
+      {
+        "name": "백회",
+        "name_pinyin": "Baihui",
+        "location": "머리 정수리, 양 귀 끝을 연결한 선과 머리 중앙선의 교차점",
+        "effects": "백경이 모이는 곳, 양기의 최고점",
+        "order_in_meridian": 7
+      },
+      {
+        "name": "인당",
+        "name_pinyin": "Yintang",
+        "location": "이마 중앙, 두 눈썹 사이",
+        "effects": "제3의 눈, 정신 집중, 기가 앞으로 내려오는 관문",
+        "order_in_meridian": 8
+      },
+      {
+        "name": "인중",
+        "name_pinyin": "Renzhong",
+        "location": "코와 입술 사이의 인중구",
+        "effects": "독맥과 임맥의 연결점, 응급 상황 시 각성",
+        "order_in_meridian": 9
+      },
+      {
+        "name": "승장",
+        "name_pinyin": "Chengjiang",
+        "location": "턱 끝 중앙, 입술 아래 오목한 곳",
+        "effects": "임맥의 혈도, 기가 가슴으로 내려가는 관문",
+        "order_in_meridian": 10
+      },
+      {
+        "name": "천돌",
+        "name_pinyin": "Tiantu",
+        "location": "목 앞 중앙, 양쇄골 사이 오목한 곳",
+        "effects": "호흡을 조절, 목의 기순환",
+        "order_in_meridian": 11
+      },
+      {
+        "name": "단중",
+        "name_pinyin": "Danzhong",
+        "location": "가슴 중앙, 양 젖꼭지 사이",
+        "effects": "기해, 심폐 기능 조절, 감정 조절",
+        "order_in_meridian": 12
+      },
+      {
+        "name": "중완",
+        "name_pinyin": "Zhongwan",
+        "location": "배꼽 위 4치(약 5-6cm)",
+        "effects": "비위의 모혈, 소화 기능 조절",
+        "order_in_meridian": 13
+      },
+      {
+        "name": "기해",
+        "name_pinyin": "Qihai",
+        "location": "배꼽 아래 1.5치(약 2cm)",
+        "effects": "원기의 바다, 기를 보충",
+        "order_in_meridian": 14
+      }
+    ]
+  },
+  {
+    "meridian_name": "대주천 12경락 순환",
+    "acupoints": [
+      {
+        "name": "중부",
+        "name_pinyin": "Zhongfu",
+        "location": "가슴 외측, 제1늑간",
+        "effects": "폐경의 모혈, 호흡 기능 강화",
+        "order_in_meridian": 1
+      },
+      {
+        "name": "합곡",
+        "name_pinyin": "Hegu",
+        "location": "손등, 엄지와 검지 사이",
+        "effects": "대장경의 원혈, 통증 완화, 기 순환",
+        "order_in_meridian": 2
+      },
+      {
+        "name": "족삼리",
+        "name_pinyin": "Zusanli",
+        "location": "무릎 아래 3치(약 4cm), 경골 외측",
+        "effects": "위경의 합혈, 소화 기능, 전신 강화",
+        "order_in_meridian": 3
+      },
+      {
+        "name": "삼음교",
+        "name_pinyin": "Sanyinjiao",
+        "location": "내과 상 3치(약 4cm)",
+        "effects": "삼음경의 교회점, 비경의 주요 혈도",
+        "order_in_meridian": 4
+      },
+      {
+        "name": "신문",
+        "name_pinyin": "Shenmen",
+        "location": "손목, 소지 쪽 주름",
+        "effects": "심경의 원혈, 정신 안정, 수면 개선",
+        "order_in_meridian": 5
+      },
+      {
+        "name": "후계",
+        "name_pinyin": "Houxi",
+        "location": "손등, 소지 아래 주름",
+        "effects": "소장경의 숙혈, 목과 어깨 통증",
+        "order_in_meridian": 6
+      },
+      {
+        "name": "위중",
+        "name_pinyin": "Weizhong",
+        "location": "무릎 뒤 중앙",
+        "effects": "방광경의 합혈, 허리 통증",
+        "order_in_meridian": 7
+      },
+      {
+        "name": "용천",
+        "name_pinyin": "Yongquan",
+        "location": "발바닥 앞부분의 오목한 곳",
+        "effects": "신경의 정혈, 신장 기능, 기의 근원",
+        "order_in_meridian": 8
+      },
+      {
+        "name": "내관",
+        "name_pinyin": "Neiguan",
+        "location": "손목 위 2치(약 3cm), 두 힘줄 사이",
+        "effects": "심포경의 낙혈, 심장 보호, 정신 안정",
+        "order_in_meridian": 9
+      },
+      {
+        "name": "관충",
+        "name_pinyin": "Guanchong",
+        "location": "손가락 약지, 손톱 바깥쪽 모서리",
+        "effects": "삼초경의 정혈, 귀 기능, 목 통증",
+        "order_in_meridian": 10
+      },
+      {
+        "name": "풍지",
+        "name_pinyin": "Fengchi",
+        "location": "목 뒤, 두 근육 사이의 오목한 곳",
+        "effects": "담경의 주요 혈도, 두통, 목 통증",
+        "order_in_meridian": 11
+      },
+      {
+        "name": "태충",
+        "name_pinyin": "Taichong",
+        "location": "발등, 엄지와 둘째 발가락 사이",
+        "effects": "간경의 원혈, 간 기능, 감정 조절",
+        "order_in_meridian": 12
+      }
+    ]
+  }
+]

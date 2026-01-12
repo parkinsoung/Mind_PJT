@@ -1,0 +1,78 @@
+{% extends 'meditation/base.html' %}
+{% load static %}
+
+{% block title %}{{ exercise.name }} - 명상과 운기 안내 프로그램{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'meditation:index' %}">홈</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'meditation:exercise_list' %}">운동법</a></li>
+        <li class="breadcrumb-item active">{{ exercise.name }}</li>
+    </ol>
+</nav>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2 class="mb-0"><i class="bi bi-activity"></i> {{ exercise.name }}</h2>
+            <span class="badge bg-success">{{ exercise.get_exercise_type_display }}</span>
+        </div>
+    </div>
+    <div class="card-body">
+        <p class="lead">{{ exercise.description }}</p>
+
+        {% if exercise.origin %}
+        <div class="mb-4">
+            <h5><i class="bi bi-book"></i> 유래</h5>
+            <p>{{ exercise.origin|linebreaks }}</p>
+        </div>
+        {% endif %}
+
+        <div class="mb-4">
+            <h5><i class="bi bi-star"></i> 효과</h5>
+            <div class="alert alert-success">
+                {{ exercise.benefits|linebreaks }}
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h5><i class="bi bi-list-ol"></i> 단계별 설명</h5>
+            <ol class="list-group list-group-numbered">
+                {% for step in exercise.steps %}
+                <li class="list-group-item">{{ step }}</li>
+                {% endfor %}
+            </ol>
+        </div>
+
+        {% if exercise.image_url %}
+        <div class="mb-4">
+            <h5><i class="bi bi-image"></i> 이미지</h5>
+            <img src="{{ exercise.image_url }}" class="img-fluid" alt="{{ exercise.name }}">
+        </div>
+        {% endif %}
+
+        {% if exercise.video_url %}
+        <div class="mb-4">
+            <h5><i class="bi bi-camera-video"></i> 동영상</h5>
+            <a href="{{ exercise.video_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                동영상 보기 <i class="bi bi-play-circle"></i>
+            </a>
+        </div>
+        {% elif youtube_link %}
+        <div class="mb-4">
+            <h5><i class="bi bi-youtube text-danger"></i> 유튜브 동영상</h5>
+            <a href="{{ youtube_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-danger">
+                <i class="bi bi-youtube"></i> 유튜브에서 {{ exercise.get_exercise_type_display }} 동영상 보기
+            </a>
+        </div>
+        {% endif %}
+
+        <div class="mt-4">
+            <a href="{% url 'meditation:exercise_list' %}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> 목록으로
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

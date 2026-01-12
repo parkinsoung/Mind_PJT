@@ -1,0 +1,47 @@
+{% extends 'meditation/base.html' %}
+{% load static %}
+
+{% block title %}주천 시스템 - 명상과 운기 안내 프로그램{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="bi bi-diagram-3"></i> 주천 시스템</h1>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="btn-group" role="group">
+            <a href="?type=" class="btn btn-outline-primary {% if not cycle_type_filter %}active{% endif %}">전체</a>
+            <a href="?type=small_heavenly_circle" class="btn btn-outline-primary {% if cycle_type_filter == 'small_heavenly_circle' %}active{% endif %}">소주천</a>
+            <a href="?type=large_heavenly_circle" class="btn btn-outline-primary {% if cycle_type_filter == 'large_heavenly_circle' %}active{% endif %}">대주천</a>
+            <a href="?type=twelve_meridians" class="btn btn-outline-primary {% if cycle_type_filter == 'twelve_meridians' %}active{% endif %}">12경락</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    {% for meridian in meridians %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">{{ meridian.name }}</h5>
+                <span class="badge bg-info">{{ meridian.get_cycle_type_display }}</span>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ meridian.description|truncatewords:40 }}</p>
+                <p class="text-muted small">
+                    <i class="bi bi-info-circle"></i> {{ meridian.benefits|truncatewords:15 }}
+                </p>
+                <a href="{% url 'meditation:meridian_detail' meridian.pk %}" class="btn btn-primary">
+                    상세 보기 <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info" role="alert">
+            검색 결과가 없습니다.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

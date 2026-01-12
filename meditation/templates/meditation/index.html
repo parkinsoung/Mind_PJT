@@ -1,0 +1,145 @@
+{% extends 'meditation/base.html' %}
+{% load static %}
+
+{% block title %}홈 - 명상과 운기 안내 프로그램{% endblock %}
+
+{% block content %}
+<div class="hero-section mb-5">
+    <div class="jumbotron bg-light p-5 rounded">
+        <h1 class="display-4"><i class="bi bi-flower1"></i> 명상과 운기 안내 프로그램</h1>
+        <p class="lead">전통적인 명상, 단전 호흡, 역근경, 세수경, 소주천, 대주천 운기법을 체계적으로 배우고 실천하세요.</p>
+        <hr class="my-4">
+        <p>명상과 운기를 통해 몸과 마음의 균형을 찾아보세요.</p>
+        <a class="btn btn-primary btn-lg" href="{% url 'meditation:meditation_list' %}" role="button">명상 시작하기</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-heart-pulse"></i> 명상 가이드</h5>
+                <p class="card-text">단전 호흡부터 고급 운기법까지 단계별 명상 가이드를 제공합니다.</p>
+                <a href="{% url 'meditation:meditation_list' %}" class="btn btn-primary">명상 가이드 보기</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-activity"></i> 운동법</h5>
+                <p class="card-text">소림사 역근경과 세수경 등 전통 운동법을 배워보세요.</p>
+                <a href="{% url 'meditation:exercise_list' %}" class="btn btn-primary">운동법 보기</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-diagram-3"></i> 주천 시스템</h5>
+                <p class="card-text">소주천과 대주천 운기법 및 혈도 정보를 확인하세요.</p>
+                <a href="{% url 'meditation:meridian_list' %}" class="btn btn-primary">주천 시스템 보기</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <h3><i class="bi bi-book"></i> 최근 명상 가이드</h3>
+        <div class="list-group">
+            {% for meditation in recent_meditations %}
+            <a href="{% url 'meditation:meditation_detail' meditation.pk %}" class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">{{ meditation.title }}</h5>
+                    <small class="badge bg-primary">{{ meditation.get_difficulty_display }}</small>
+                </div>
+                <p class="mb-1">{{ meditation.description|truncatewords:20 }}</p>
+                <small>{{ meditation.duration_minutes }}분</small>
+            </a>
+            {% empty %}
+            <p class="text-muted">등록된 명상 가이드가 없습니다.</p>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <h3><i class="bi bi-clipboard-data"></i> 운동법 라이브러리</h3>
+        <div class="list-group">
+            {% for exercise in recent_exercises %}
+            <a href="{% url 'meditation:exercise_detail' exercise.pk %}" class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">{{ exercise.name }}</h5>
+                    <small class="badge bg-success">{{ exercise.get_exercise_type_display }}</small>
+                </div>
+                <p class="mb-1">{{ exercise.description|truncatewords:20 }}</p>
+            </a>
+            {% empty %}
+            <p class="text-muted">등록된 운동법이 없습니다.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <h3><i class="bi bi-diagram-3"></i> 주천 시스템</h3>
+        <div class="row">
+            {% for meridian in meridian_systems %}
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ meridian.name }}</h5>
+                        <p class="card-text">{{ meridian.description|truncatewords:30 }}</p>
+                        <a href="{% url 'meditation:meridian_detail' meridian.pk %}" class="btn btn-outline-primary">
+                            상세 보기 <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-muted">등록된 주천 시스템이 없습니다.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <h3><i class="bi bi-youtube"></i> 유튜브 동영상 링크</h3>
+        <div class="card">
+            <div class="card-body">
+                <p class="card-text">전통 운동법에 대한 유튜브 동영상을 시청하실 수 있습니다.</p>
+                <div class="list-group">
+                    <a href="{{ youtube_links.역근경 }}" target="_blank" rel="noopener noreferrer" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-1"><i class="bi bi-youtube text-danger"></i> 역근경</h5>
+                                <p class="mb-1 text-muted">근육과 힘줄을 강화하는 전통 운동법</p>
+                            </div>
+                            <i class="bi bi-box-arrow-up-right"></i>
+                        </div>
+                    </a>
+                    <a href="{{ youtube_links.세수경 }}" target="_blank" rel="noopener noreferrer" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-1"><i class="bi bi-youtube text-danger"></i> 세수경</h5>
+                                <p class="mb-1 text-muted">소림사의 전통 건강 운동법</p>
+                            </div>
+                            <i class="bi bi-box-arrow-up-right"></i>
+                        </div>
+                    </a>
+                    <a href="{{ youtube_links.팔단금 }}" target="_blank" rel="noopener noreferrer" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-1"><i class="bi bi-youtube text-danger"></i> 팔단금</h5>
+                                <p class="mb-1 text-muted">8가지 동작으로 구성된 전통 기공 운동법</p>
+                            </div>
+                            <i class="bi bi-box-arrow-up-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

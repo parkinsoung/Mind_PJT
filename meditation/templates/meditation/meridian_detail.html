@@ -1,0 +1,115 @@
+{% extends 'meditation/base.html' %}
+{% load static %}
+
+{% block title %}{{ meridian.name }} - 명상과 운기 안내 프로그램{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'meditation:index' %}">홈</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'meditation:meridian_list' %}">주천 시스템</a></li>
+        <li class="breadcrumb-item active">{{ meridian.name }}</li>
+    </ol>
+</nav>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2 class="mb-0"><i class="bi bi-diagram-3"></i> {{ meridian.name }}</h2>
+            <span class="badge bg-info">{{ meridian.get_cycle_type_display }}</span>
+        </div>
+    </div>
+    <div class="card-body">
+        <p class="lead">{{ meridian.description }}</p>
+
+        {% if meridian.meridian_diagram %}
+        <div class="mb-4">
+            <h5><i class="bi bi-image"></i> 경락도</h5>
+            <div class="text-center">
+                <img src="{{ meridian.meridian_diagram.url }}" alt="{{ meridian.name }} 경락도" class="img-fluid meridian-diagram" style="max-width: 800px;">
+                <p class="text-muted small mt-2">{{ meridian.name }} 경락 운행 경로</p>
+            </div>
+        </div>
+        {% elif meridian.meridian_diagram_url %}
+        <div class="mb-4">
+            <h5><i class="bi bi-image"></i> 경락도</h5>
+            <div class="text-center">
+                <img src="{{ meridian.meridian_diagram_url }}" alt="{{ meridian.name }} 경락도" class="img-fluid meridian-diagram" style="max-width: 800px;">
+                <p class="text-muted small mt-2">{{ meridian.name }} 경락 운행 경로</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="mb-4">
+            <h5><i class="bi bi-arrow-repeat"></i> 운기 방법</h5>
+            <div class="alert alert-info">
+                {{ meridian.circulation_method|linebreaks }}
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h5><i class="bi bi-list-ol"></i> 운행 순서</h5>
+            <ol class="list-group list-group-numbered">
+                {% for point_name in meridian.circulation_order %}
+                <li class="list-group-item">{{ point_name }}</li>
+                {% endfor %}
+            </ol>
+        </div>
+
+        <div class="mb-4">
+            <h5><i class="bi bi-star"></i> 효과</h5>
+            <div class="alert alert-success">
+                {{ meridian.benefits|linebreaks }}
+            </div>
+        </div>
+
+        {% if meridian.precautions %}
+        <div class="mb-4">
+            <h5><i class="bi bi-exclamation-triangle"></i> 주의사항</h5>
+            <div class="alert alert-warning">
+                {{ meridian.precautions|linebreaks }}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="mb-4">
+            <h5><i class="bi bi-geo-alt"></i> 관련 혈도</h5>
+            <div class="row">
+                {% for acupoint in acupoints %}
+                <div class="col-md-6 mb-2">
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="card-title">{{ acupoint.order_in_meridian }}. {{ acupoint.name }}</h6>
+                            {% if acupoint.name_pinyin %}
+                            <p class="text-muted small mb-1">{{ acupoint.name_pinyin }}</p>
+                            {% endif %}
+                            <p class="card-text small">{{ acupoint.location|truncatewords:10 }}</p>
+                            {% if acupoint.location_image %}
+                            <div class="mt-2 mb-2">
+                                <img src="{{ acupoint.location_image.url }}" alt="{{ acupoint.name }}" class="img-thumbnail acupoint-thumb acupoint-image" style="max-width: 150px; max-height: 150px;">
+                            </div>
+                            {% elif acupoint.location_image_url %}
+                            <div class="mt-2 mb-2">
+                                <img src="{{ acupoint.location_image_url }}" alt="{{ acupoint.name }}" class="img-thumbnail acupoint-thumb acupoint-image" style="max-width: 150px; max-height: 150px;">
+                            </div>
+                            {% endif %}
+                            <a href="{% url 'meditation:acupoint_detail' acupoint.pk %}" class="btn btn-sm btn-outline-primary">
+                                상세 보기
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-muted">등록된 혈도가 없습니다.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a href="{% url 'meditation:meridian_list' %}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> 목록으로
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'meditation/base.html' %}
+{% load static %}
+
+{% block title %}명상 가이드 - 명상과 운기 안내 프로그램{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="bi bi-heart-pulse"></i> 명상 가이드</h1>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <form method="get" class="d-flex">
+            <input class="form-control me-2" type="search" name="search" placeholder="명상 검색..." value="{{ search_query }}">
+            <button class="btn btn-outline-primary" type="submit">검색</button>
+        </form>
+    </div>
+    <div class="col-md-4">
+        <div class="btn-group" role="group">
+            <a href="?difficulty=" class="btn btn-outline-primary {% if not difficulty_filter %}active{% endif %}">전체</a>
+            <a href="?difficulty=beginner" class="btn btn-outline-primary {% if difficulty_filter == 'beginner' %}active{% endif %}">초급</a>
+            <a href="?difficulty=intermediate" class="btn btn-outline-primary {% if difficulty_filter == 'intermediate' %}active{% endif %}">중급</a>
+            <a href="?difficulty=advanced" class="btn btn-outline-primary {% if difficulty_filter == 'advanced' %}active{% endif %}">고급</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    {% for meditation in meditations %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h5 class="card-title">{{ meditation.title }}</h5>
+                    <span class="badge bg-primary">{{ meditation.get_difficulty_display }}</span>
+                </div>
+                <p class="card-text">{{ meditation.description|truncatewords:30 }}</p>
+                <p class="text-muted small">
+                    <i class="bi bi-clock"></i> {{ meditation.duration_minutes }}분
+                </p>
+                <a href="{% url 'meditation:meditation_detail' meditation.pk %}" class="btn btn-primary">
+                    자세히 보기 <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info" role="alert">
+            검색 결과가 없습니다.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
